@@ -1,3 +1,4 @@
+import com.matheus.taskmanager.domain.enums.TaskStatus;
 import com.matheus.taskmanager.domain.model.Task;
 
 import java.sql.SQLOutput;
@@ -31,9 +32,9 @@ public class Main {
                 System.out.println("\n --- SUAS TAREFAS --- ");
 
                 if (minhaLista.isEmpty()) {
-                    System.out.println("\n Nenhuma tarefa ainda. Que Paz!! Deseja cadastrar uma nova tarefe?");
+                    System.out.println("\n Nenhuma tarefa cadastrada ainda. Que Paz!! Deseja cadastrar uma nova tarefa?");
                     System.out.println("1.Sim");
-                    System.out.println("2.Não (Voltar ao menu principal!");
+                    System.out.println("2.Não (Voltar ao menu principal!)");
 
                     int escolha = teclado.nextInt(); //Lê a escolha do mini-menu
                     teclado.nextLine(); //Vai limpar o enter fantasma
@@ -49,8 +50,56 @@ public class Main {
                         System.out.println("-------------------------"); // Linha para separar visualmente
                     }
                 }
+            }else if (opcao == 3) {
+                System.out.println("\n--- ATUALIZAR STATUS DE TAREFA ---");
+
+                if (minhaLista.isEmpty()) {
+                    System.out.println("❌ Sua lista está vazia! Não há tarefas para atualizar.");
+                } else {
+                    System.out.print("Digite o título da tarefa que você quer buscar: ");
+                    String tituloBusca = teclado.nextLine();
+
+                    boolean achou = false;
+
+                    for (Task ficha : minhaLista) {
+
+                        if (ficha.getTitulo().equalsIgnoreCase(tituloBusca)) {
+                            achou = true;
+                            System.out.println("✅ Tarefa encontrada: " + ficha.getTitulo());
+                            System.out.println("\nQual será o novo status?");
+                            System.out.println("1. Incompleta");
+                            System.out.println("2. Em Andamento");
+                            System.out.println("3. Concluída");
+                            System.out.print("Escolha uma opção: ");
+
+                            int escolhaStatus = teclado.nextInt();
+                            teclado.nextLine(); // Varrendo o "enter" fantasma
+
+                            if (escolhaStatus == 1) {
+                                // Entregando a credencial oficial do Enum
+                                ficha.setStatus(TaskStatus.INCOMPLETA);
+                                System.out.println("✅ Status atualizado para 'INCOMPLETA'!");
+                            } else if (escolhaStatus == 2) {
+                                ficha.setStatus(TaskStatus.EM_ANDAMENTO);
+                                System.out.println("✅ Status atualizado para 'EM ANDAMENTO'!");
+                            } else if (escolhaStatus == 3) {
+                                ficha.setStatus(TaskStatus.CONCLUIDA);
+                                System.out.println("✅ Status atualizado para 'CONCLUÍDA'!");
+                            } else {
+                                System.out.println("❌ Opção inválida. O status não foi alterado.");
+                            }
+                        }
+                    }
+                    if (!achou) {
+                        System.out.println("❌ Tarefa não encontrada! Verifique o título digitado.");
+                    }
+                }
+            } else if (opcao == 4) {
+                System.out.println("Encerrando sistema... Te vejo logo!");
+            } else {
+                // Se não for 1, 2, 3 ou 4, ele cai aqui:
+                System.out.println("❌ Opção inválida! Escolha um número de 1 a 4.");
             }
-            System.out.println("Encerrando sistema... Te vejo logo!");
         }
     }
     public static void cadastrarNovaTarefa(Scanner teclado, List<Task> minhaLista) {

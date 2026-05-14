@@ -4,9 +4,9 @@ import com.matheus.taskmanager.domain.enums.TaskStatus;
 
 public class Task {
 
-    String titulo;
-    String meta;
-    TaskStatus status;
+    private String titulo;
+    private String meta;
+    private TaskStatus status;
 
     public Task(String titulo, String meta) {
         this.titulo = titulo;
@@ -20,15 +20,11 @@ public class Task {
         System.out.println("Status: " + this.status);
         System.out.println("--------------------------");
     }
-    public void concluirTarefa() {
-        this.status = TaskStatus.CONCLUIDA;
-        System.out.println("Parabéns você concluiu sua tarefa!!");
-    }
-    public void iniciar() {
-        this.status = TaskStatus.EM_ANDAMENTO;
-        System.out.println("⏳ A tarefa '" + this.titulo + "' agora está em andamento!\n");
-    }
     public String getTitulo() {
         return this.titulo;
+    }
+
+    public void setStatus(TaskStatus novoStatus) {
+        this.status = novoStatus;
     }
 }
