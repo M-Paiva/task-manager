@@ -14,12 +14,14 @@ public class Main {
 
         System.out.println("Task manager iniciado!\n");
 
-        while (opcao !=4) {
+        while (opcao !=6) {
             System.out.println("\n======MENU======");
             System.out.println("1. Adicionar Nova Tarefa");
             System.out.println("2. Listar Tarefas");
             System.out.println("3. Atualizar Status da Tarefa");
-            System.out.println("4. Sair");
+            System.out.println("4. Excluir tarefa");
+            System.out.println("5. Exibir tarefas concluidas");
+            System.out.println("6. Sair");
             System.out.print("Escolha uma opção: ");
 
             opcao = teclado.nextInt();//Espera um número ser digitado e dar enter.
@@ -45,10 +47,12 @@ public class Main {
                         System.out.println("Tudo bem! Voltando ao menu...\n");
                     }
                 } else { // O nosso "Folheador": para cada ficha dentro da minhaLista...
-                    for (Task ficha : minhaLista) {
-                        ficha.exibirTarefa(); // Trabalhador da classe Task que imprime os dados
-                        System.out.println("-------------------------"); // Linha para separar visualmente
-                    }
+                        for (Task ficha : minhaLista) {
+                            if (ficha.getStatus() != TaskStatus.CONCLUIDA){
+                                ficha.exibirTarefa(); // Trabalhador da classe Task que imprime os dados
+                                System.out.println("-------------------------"); // Linha para separar visualmente
+                            }
+                        }
                 }
             }else if (opcao == 3) {
                 System.out.println("\n--- ATUALIZAR STATUS DE TAREFA ---");
@@ -88,6 +92,7 @@ public class Main {
                             } else {
                                 System.out.println("❌ Opção inválida. O status não foi alterado.");
                             }
+                            break;
                         }
                     }
                     if (!achou) {
@@ -95,24 +100,67 @@ public class Main {
                     }
                 }
             } else if (opcao == 4) {
-                System.out.println("Encerrando sistema... Te vejo logo!");
-            } else {
-                // Se não for 1, 2, 3 ou 4, ele cai aqui:
-                System.out.println("❌ Opção inválida! Escolha um número de 1 a 4.");
+                    System.out.println("\n--- EXCLUIR TAREFA ---");
+
+                    if (minhaLista.isEmpty()) {
+                    System.out.println("❌ Não há nenhuma tarefa para excluir!");
+                    } else {
+                        System.out.println("Digite o titulo da tarefa que deseja excluir: ");
+                        String tituloExcluir = teclado.nextLine();
+                        boolean achou = false;
+
+                        // Usamos um for com índice (i) para agregar um numero temporario a cada task
+                        for (int i = 0; i < minhaLista.size(); i++){
+                            Task t = minhaLista.get(i); //Aqui é como se pegasse a task ja numerada na mão
+
+                        //Se a task contiver o titulo que foi buscado ele completará o comando
+                            if (t.getTitulo().equalsIgnoreCase(tituloExcluir)) {
+                                minhaLista.remove(i); //Aqui é feita a exclusão
+                                achou = true;
+                                System.out.println("🗑️ A tarefa " + tituloExcluir + " foi Excluída com sucesso!");
+                                break; // Para a busca assim que encontrar
+                            }
+                        }
+                        if (!achou){
+                        System.out.println("Nenhuma tarefa com esse nome encontrada!");
+                        }
+                    }
+                } else if(opcao == 5){
+                System.out.println("⭐⭐⭐Tarefas Concluidas⭐⭐⭐");
+
+                    boolean tarefasConcluidas = false;
+
+                    for (Task ficha : minhaLista) {
+                        if (ficha.getStatus() == TaskStatus.CONCLUIDA) {
+                            ficha.exibirTarefa();
+                            System.out.println("-------------------------");
+                            tarefasConcluidas = true;
+                        }
+                    }
+                    if (!tarefasConcluidas){
+                        System.out.println("Você ainda não concluiu nenhuma tarefa!!");
+                    }
+
+                }else if (opcao == 6) {
+                    System.out.println("Encerrando sistema... Te vejo logo!");
+                } else {
+                // Se não for 1, 2, 3, 4, 5 ou 6 ele cai aqui:
+                    System.out.println("❌ Opção inválida! Escolha um número de 1 a 6.");
+                }
             }
         }
-    }
-    public static void cadastrarNovaTarefa(Scanner teclado, List<Task> minhaLista) {
-        System.out.print("Digite o título da tarefa: ");
-        String tituloDigitado = teclado.nextLine();
+        // Aqui criei um método usando a classe task, usando a classe Task e criando um novo objeto jogando os valores nos parametros que ja estabeleci!
+        public static void cadastrarNovaTarefa(Scanner teclado, List<Task> minhaLista) {
+            System.out.print("Digite o título da tarefa: ");
+            String tituloDigitado = teclado.nextLine();
 
-        System.out.print("Digite a meta da tarefa: ");
-        String metaDigitada = teclado.nextLine();
+            System.out.print("Digite a meta da tarefa: ");
+            String metaDigitada = teclado.nextLine();
 
-        Task novaTarefa = new Task(tituloDigitado, metaDigitada);
-        minhaLista.add(novaTarefa);
+            Task novaTarefa = new Task(tituloDigitado, metaDigitada);
+            minhaLista.add(novaTarefa);
 
-        System.out.println("✅ Sensacional, você adicionou uma nova tarefa!\n");
-    }
+            System.out.println("✅ Sensacional, você adicionou uma nova tarefa!\n");
+        }
     }
 

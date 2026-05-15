@@ -24,6 +24,9 @@ public class Task {
         return this.titulo;
     }
 
+    public TaskStatus getStatus(){
+        return this.status;
+    }
     public void setStatus(TaskStatus novoStatus) {
         this.status = novoStatus;
     }
